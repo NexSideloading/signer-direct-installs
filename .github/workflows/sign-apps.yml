@@ -2,8 +2,8 @@ name: Sign Apps with Certificates
 
 on:
   schedule:
-    # Run twice daily at 00:00 and 12:00 UTC
-    - cron: '0 0,12 * * *'
+    # Run three times daily at 00:00, 08:00 and 16:00 UTC
+    - cron: '0 0,8,16 * * *'
   workflow_dispatch: # Allow manual triggering
 
 permissions:
