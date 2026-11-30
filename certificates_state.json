@@ -168,6 +168,14 @@
     "valid_to": "Dec 2 07:34:16 2026 GMT"
   },
   "22": {
+    "name": "Ecolab Inc (epid2026)",
+    "status": "\u2705 Signed",
+    "folder_name": "Ecolab Inc (epid2026)",
+    "is_missing_p12": false,
+    "valid_from": "Jun 29 03:14:07 2026 GMT",
+    "valid_to": "Jun 29 03:14:07 2027 GMT"
+  },
+  "23": {
     "name": "Ecolab Inc (epidqa)",
     "status": "\u2705 Signed",
     "folder_name": "Ecolab Inc (epidqa)",
@@ -175,7 +183,7 @@
     "valid_from": "Jul 30 13:49:26 2026 GMT",
     "valid_to": "Jul 30 13:49:26 2027 GMT"
   },
-  "23": {
+  "24": {
     "name": "Ecolab Inc (epiddev)",
     "status": "\u2705 Signed",
     "folder_name": "Ecolab Inc (epiddev)",
