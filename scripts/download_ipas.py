@@ -20,7 +20,7 @@ import requests
 IPA_SOURCES = {
     "Ksign": "https://github.com/Nyasami/Ksign/releases/latest/download/Ksign.ipa",
     "Feather": "https://github.com/claration/Feather/releases/latest/download/Feather.ipa",
-    "ESign": "https://github.com/Neoncat-OG/TrollStore-IPAs/releases/download/ESign/ESign-5.0.2.ipa",
+    "ESign": "https://openesign.flarestore.app/downloads/OpenESign-6.0.1-iOS.ipa?v=20261202",
     "Scarlet": "https://github.com/NexSideloading/scarlet-ipa/raw/refs/heads/main/ScarletAlpha.ipa",
 }
 
