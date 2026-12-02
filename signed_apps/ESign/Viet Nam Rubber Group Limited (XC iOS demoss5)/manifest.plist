@@ -29,9 +29,9 @@
             <key>metadata</key>
             <dict>
                 <key>bundle-identifier</key>
-                <string>p3.xyz.yyyue.esign</string>
+                <string>xyz.openesign.esign</string>
                 <key>bundle-version</key>
-                <string>5.0.2</string>
+                <string>6.0.1</string>
                 <key>kind</key>
                 <string>software</string>
                 <key>title</key>
