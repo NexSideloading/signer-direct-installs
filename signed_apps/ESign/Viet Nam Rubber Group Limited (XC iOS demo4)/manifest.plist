@@ -31,7 +31,7 @@
                 <key>bundle-identifier</key>
                 <string>xyz.openesign.esign</string>
                 <key>bundle-version</key>
-                <string>6.0.1</string>
+                <string>6.0.2</string>
                 <key>kind</key>
                 <string>software</string>
                 <key>title</key>
