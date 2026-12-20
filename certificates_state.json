@@ -158,5 +158,13 @@
     "is_missing_p12": false,
     "valid_from": "Jan 25 03:07:30 2026 GMT",
     "valid_to": "Jan 25 03:07:30 2027 GMT"
+  },
+  "21": {
+    "name": "Yonsei Medical Center",
+    "status": "\u2705 Signed",
+    "folder_name": "Yonsei Medical Center",
+    "is_missing_p12": false,
+    "valid_from": "Jan 19 04:35:19 2026 GMT",
+    "valid_to": "Jan 19 04:35:19 2027 GMT"
   }
 }
