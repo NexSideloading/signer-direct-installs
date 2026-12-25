@@ -131,6 +131,12 @@
       "cert_version": "Jan 19 04:35:19 2027 GMT",
       "cert_name": "Yonsei Medical Center",
       "timestamp": "1798174838.0862808"
+    },
+    "23": {
+      "ipa_hash": "6.0.2",
+      "cert_version": "Feb 21 04:17:02 2027 GMT",
+      "cert_name": "Hankooktire and Technology Co., Ltd",
+      "timestamp": "1798212778.6832469"
     }
   },
   "Ksign": {
@@ -265,6 +271,12 @@
       "cert_version": "Jan 19 04:35:19 2027 GMT",
       "cert_name": "Yonsei Medical Center",
       "timestamp": "1798174813.3532968"
+    },
+    "23": {
+      "ipa_hash": "1.6",
+      "cert_version": "Feb 21 04:17:02 2027 GMT",
+      "cert_name": "Hankooktire and Technology Co., Ltd",
+      "timestamp": "1798212777.98424"
     }
   },
   "Feather": {
@@ -399,6 +411,12 @@
       "cert_version": "Jan 19 04:35:19 2027 GMT",
       "cert_name": "Yonsei Medical Center",
       "timestamp": "1798174829.3675869"
+    },
+    "23": {
+      "ipa_hash": "2.10.0",
+      "cert_version": "Feb 21 04:17:02 2027 GMT",
+      "cert_name": "Hankooktire and Technology Co., Ltd",
+      "timestamp": "1798212779.9372585"
     }
   },
   "Scarlet": {
@@ -533,6 +551,12 @@
       "cert_version": "Jan 19 04:35:19 2027 GMT",
       "cert_name": "Yonsei Medical Center",
       "timestamp": "1798174852.811684"
+    },
+    "23": {
+      "ipa_hash": "1.0",
+      "cert_version": "Feb 21 04:17:02 2027 GMT",
+      "cert_name": "Hankooktire and Technology Co., Ltd",
+      "timestamp": "1798212781.0842693"
     }
   }
 }

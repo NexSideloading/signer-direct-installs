@@ -174,5 +174,13 @@
     "is_missing_p12": false,
     "valid_from": "Jan 19 04:35:19 2026 GMT",
     "valid_to": "Jan 19 04:35:19 2027 GMT"
+  },
+  "23": {
+    "name": "Hankooktire and Technology Co., Ltd",
+    "status": "\u2705 Signed",
+    "folder_name": "Hankooktire and Technology Co., Ltd",
+    "is_missing_p12": false,
+    "valid_from": "Jul 15 23:18:14 2026 GMT",
+    "valid_to": "Feb 21 04:17:02 2027 GMT"
   }
 }
