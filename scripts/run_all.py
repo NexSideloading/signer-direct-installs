@@ -115,12 +115,12 @@ def main():
         # No changes
         print("✅ No changes detected - skipping signing")
     
-    # Run sign_apps if needed
-    if needs_signing:
-        success, _ = run_script("sign_apps.py", force_apps, force_certs, force_all)
-        if not success:
-            print("❌ Failed to sign apps")
-            return 1
+    # Always run sign_apps — it quickly skips up-to-date app/cert pairs and
+    # picks up injection-version or other state changes on its own
+    success, _ = run_script("sign_apps.py", force_apps, force_certs, force_all)
+    if not success:
+        print("❌ Failed to sign apps")
+        return 1
     
     print("\n" + "="*60)
     print("Workflow Summary")

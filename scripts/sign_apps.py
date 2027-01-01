@@ -28,8 +28,8 @@ def load_config() -> Dict:
             return json.load(f)
     return {}
 
-# Apps that require signing asset injection
-APPS_REQUIRING_INJECTION = ["Ksign", "Feather"]
+# Bump when the injected signing-assets content changes to force re-signing
+INJECTION_VERSION = 2
 
 def load_state() -> Dict:
     """Load the current signing state."""
@@ -217,11 +217,10 @@ def prepare_and_sign_ipa(ipa_path: Path, cert_files: Dict, output_path: Path, zs
             
             app_dir = app_dirs[0]
             
-            # Inject signing assets for specific apps BEFORE signing
-            if app_name in APPS_REQUIRING_INJECTION:
-                print(f"  Injecting signing assets before signing...")
-                if not inject_signing_assets(app_dir, cert_files, cert_name):
-                    print(f"  ⚠ Failed to inject signing assets")
+            # Inject signing assets for all apps BEFORE signing
+            print(f"  Injecting signing assets before signing...")
+            if not inject_signing_assets(app_dir, cert_files, cert_name, app_name):
+                print(f"  ⚠ Failed to inject signing assets")
             
             # Repackage IPA with injected assets
             modified_ipa = temp_path / "modified.ipa"
@@ -299,8 +298,8 @@ def prepare_and_sign_ipa(ipa_path: Path, cert_files: Dict, output_path: Path, zs
             print(f"  Signing error: {e}")
             return False, metadata
 
-def inject_signing_assets(extracted_app_dir: Path, cert_files: Dict, cert_name: str) -> bool:
-    """Inject signing assets into extracted app directory for apps that require it."""
+def inject_signing_assets(extracted_app_dir: Path, cert_files: Dict, cert_name: str, app_name: str) -> bool:
+    """Inject signing assets into extracted app directory for all apps."""
     if not cert_files['p12'] or not cert_files['mobileprovision'] or not cert_files['password']:
         print("  Missing certificate files for injection")
         return False
@@ -314,7 +313,11 @@ def inject_signing_assets(extracted_app_dir: Path, cert_files: Dict, cert_name: 
         shutil.copy2(cert_files['p12'], assets_dir / "cert.p12")
         shutil.copy2(cert_files['mobileprovision'], assets_dir / "cert.mobileprovision")
         shutil.copy2(cert_files['password'], assets_dir / "cert.txt")
-        
+
+        # FastSign also gets setup.json enabling NexRevokeDNS
+        if app_name == "FastSign":
+            (assets_dir / "setup.json").write_text('{\n  "version": 1,\n  "nexRevokeDNS": true\n}\n')
+
         return True
     except Exception as e:
         print(f"  Failed to inject signing assets: {e}")
@@ -544,6 +547,9 @@ def main(force_apps=None, force_certs=None, force_all=False):
             elif not (signed_ipa_path.exists() and manifest_path.exists()):
                 needs_signing = True
                 reason = "signed files missing"
+            elif current_state.get('injection_version') != INJECTION_VERSION:
+                needs_signing = True
+                reason = "injection assets outdated"
             
             # Create output directory if we need to sign
             if needs_signing:
@@ -590,6 +596,7 @@ def main(force_apps=None, force_certs=None, force_all=False):
                 'ipa_hash': ipa_version,
                 'cert_version': cert_info.get('valid_to'),
                 'cert_name': cert_name,
+                'injection_version': INJECTION_VERSION,
                 'timestamp': str(Path(signed_ipa_path).stat().st_mtime)
             }
             
